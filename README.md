@@ -47,6 +47,8 @@ All entities belong to one **Glooko** service device.
 | `sensor.glooko_time_in_range_30d` / `_90d` | % | Same as the 14-day sensor, over 30 / 90 days |
 | `sensor.glooko_gmi_30d` / `_90d` | % | |
 | `sensor.glooko_average_glucose_30d` / `_90d` | mg/dL | CV as attribute |
+| `sensor.glooko_total_daily_insulin_14d` | U | Average total daily insulin. Basal and bolus units per day and their percentages as attributes |
+| `sensor.glooko_total_daily_insulin_30d` / `_90d` | U | Same as the 14-day sensor, over 30 / 90 days |
 
 Not available from Glooko: **live IOB, reservoir level, pod battery, current basal rate as a number.**
 Glooko only stores what the pump cloud hands it.

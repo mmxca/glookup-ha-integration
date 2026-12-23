@@ -261,6 +261,8 @@ def _pick_stats(stats: dict[str, Any] | None) -> dict[str, Any]:
     return {
         key: stats[key]
         for key in ("inRangePercentage", "lowPercentage", "highPercentage", "gmi", "averageBg",
-                    "coefficientOfVariation", "activeCgmTimePercentage", "carbsPerDay")
+                    "coefficientOfVariation", "activeCgmTimePercentage", "carbsPerDay",
+                    "totalInsulinPerDay", "basalUnitsPerDay", "bolusUnitsPerDay",
+                    "basalPercentage", "bolusPercentage")
         if key in (stats or {})
     }

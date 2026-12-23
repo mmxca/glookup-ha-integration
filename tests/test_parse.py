@@ -85,6 +85,15 @@ def test_stats_whitelist():
     assert "bmi" not in d.stats
 
 
+def test_insulin_totals_are_kept():
+    d = _parse()
+    assert d.stats["totalInsulinPerDay"] == 12.4
+    assert d.stats["basalUnitsPerDay"] == 5.6
+    assert d.stats["bolusUnitsPerDay"] == 6.8
+    assert d.stats["basalPercentage"] == 45
+    assert d.stats["bolusPercentage"] == 55
+
+
 def test_empty_payloads_do_not_crash():
     d = _parse(graph=None, devices=None, connections=None, stats=None)
     assert d.pump_mode == "unknown"

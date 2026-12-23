@@ -38,5 +38,7 @@
        "metadata": {"dataRange": {"end": "2026-01-15T07:48:32", "start": "2026-01-14T12:49:38.090000"}, "optionalData": "2026-01-15T14:03:09.557997188Z/"}}
     ]}
   ],
-  "stats": {"inRangePercentage": 71, "lowPercentage": 1, "highPercentage": 28, "gmi": 7.1, "averageBg": 154, "coefficientOfVariation": 31.2, "bmi": 99}
+  "stats": {"inRangePercentage": 71, "lowPercentage": 1, "highPercentage": 28, "gmi": 7.1, "averageBg": 154, "coefficientOfVariation": 31.2,
+            "totalInsulinPerDay": 12.4, "basalUnitsPerDay": 5.6, "bolusUnitsPerDay": 6.8,
+            "basalPercentage": 45, "bolusPercentage": 55, "bmi": 99}
 }

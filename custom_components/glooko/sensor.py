@@ -56,6 +56,15 @@ def _bolus_attrs(d: GlookoData) -> dict[str, Any] | None:
     }
 
 
+def _insulin_split_attrs(stats: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "basal_units_per_day": stats.get("basalUnitsPerDay"),
+        "bolus_units_per_day": stats.get("bolusUnitsPerDay"),
+        "basal_percentage": stats.get("basalPercentage"),
+        "bolus_percentage": stats.get("bolusPercentage"),
+    }
+
+
 SENSORS: tuple[GlookoSensorDescription, ...] = (
     GlookoSensorDescription(
         key="last_bolus",
@@ -199,6 +208,15 @@ SENSORS: tuple[GlookoSensorDescription, ...] = (
         value_fn=lambda d: d.stats.get("averageBg"),
         attrs_fn=lambda d: {"coefficient_of_variation": d.stats.get("coefficientOfVariation")},
     ),
+    GlookoSensorDescription(
+        key="total_daily_insulin_14d",
+        translation_key="total_daily_insulin_14d",
+        native_unit_of_measurement=UNIT_INSULIN,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
+        value_fn=lambda d: d.stats.get("totalInsulinPerDay"),
+        attrs_fn=lambda d: _insulin_split_attrs(d.stats),
+    ),
 )
 
 
@@ -241,6 +259,16 @@ def _window_sensors(days: int) -> tuple[GlookoSensorDescription, ...]:
             state_class=SensorStateClass.MEASUREMENT,
             value_fn=lambda d: stats(d).get("averageBg"),
             attrs_fn=lambda d: {"coefficient_of_variation": stats(d).get("coefficientOfVariation")},
+            available_fn=available,
+        ),
+        GlookoSensorDescription(
+            key=f"total_daily_insulin_{days}d",
+            translation_key=f"total_daily_insulin_{days}d",
+            native_unit_of_measurement=UNIT_INSULIN,
+            state_class=SensorStateClass.MEASUREMENT,
+            suggested_display_precision=1,
+            value_fn=lambda d: stats(d).get("totalInsulinPerDay"),
+            attrs_fn=lambda d: _insulin_split_attrs(stats(d)),
             available_fn=available,
         ),
     )

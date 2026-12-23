@@ -126,6 +126,9 @@
       "average_glucose_14d": {
         "name": "Average glucose 14d"
       },
+      "total_daily_insulin_14d": {
+        "name": "Total daily insulin 14d"
+      },
       "time_in_range_30d": {
         "name": "Time in range 30d"
       },
@@ -135,6 +138,9 @@
       "average_glucose_30d": {
         "name": "Average glucose 30d"
       },
+      "total_daily_insulin_30d": {
+        "name": "Total daily insulin 30d"
+      },
       "time_in_range_90d": {
         "name": "Time in range 90d"
       },
@@ -143,6 +149,9 @@
       },
       "average_glucose_90d": {
         "name": "Average glucose 90d"
+      },
+      "total_daily_insulin_90d": {
+        "name": "Total daily insulin 90d"
       }
     },
     "binary_sensor": {

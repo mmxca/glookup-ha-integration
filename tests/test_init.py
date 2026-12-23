@@ -24,7 +24,8 @@ FIX = json.loads((pathlib.Path(__file__).parent / "fixtures" / "synthetic.json")
 USER = {CONF_EMAIL: "someone@example.com", CONF_PASSWORD: "hunter2", CONF_REGION: "us"}
 STATS = {
     14: FIX["stats"],
-    30: {**FIX["stats"], "inRangePercentage": 80, "lowPercentage": 2, "highPercentage": 18, "gmi": 6.9, "averageBg": 148},
+    30: {**FIX["stats"], "inRangePercentage": 80, "lowPercentage": 2, "highPercentage": 18, "gmi": 6.9, "averageBg": 148,
+         "totalInsulinPerDay": 11.9},
     90: {**FIX["stats"], "inRangePercentage": 77, "lowPercentage": 3, "highPercentage": 20, "gmi": 7.0, "averageBg": 151},
 }
 
@@ -100,7 +101,7 @@ async def test_setup_creates_entities(hass: HomeAssistant, mock_client):
     assert entry.state is config_entries.ConfigEntryState.LOADED
 
     states = {s.entity_id: s for s in hass.states.async_all() if s.entity_id.split(".")[1].startswith("glooko")}
-    assert len(states) == 26, sorted(states)
+    assert len(states) == 29, sorted(states)
     assert hass.states.get("sensor.glooko_pump_mode").state == "automated"
     assert hass.states.get("binary_sensor.glooko_automated_mode").state == "on"
     assert hass.states.get("sensor.glooko_pod_changed").state.startswith("2026-01-14T18:49:38")  # 12:49 CST in UTC
@@ -129,6 +130,16 @@ async def test_longer_window_stats_sensors(hass: HomeAssistant, mock_client):
     assert hass.states.get("sensor.glooko_average_glucose_90d").state == "151"
     assert "coefficient_of_variation" in hass.states.get("sensor.glooko_average_glucose_90d").attributes
 
+    tdi14 = hass.states.get("sensor.glooko_total_daily_insulin_14d")
+    assert tdi14.state == "12.4"
+    assert tdi14.attributes["unit_of_measurement"] == "U"
+    assert tdi14.attributes["basal_units_per_day"] == 5.6
+    assert tdi14.attributes["bolus_units_per_day"] == 6.8
+    assert tdi14.attributes["basal_percentage"] == 45
+    assert tdi14.attributes["bolus_percentage"] == 55
+    assert hass.states.get("sensor.glooko_total_daily_insulin_30d").state == "11.9"
+    assert hass.states.get("sensor.glooko_total_daily_insulin_90d").state == "12.4"
+
     # Existing 14-day unique IDs are unchanged; the new ones follow the same pattern.
     registry = er.async_get(hass)
     assert registry.async_get("sensor.glooko_time_in_range_14d").unique_id == "blue-test-0001_time_in_range_14d"
@@ -152,7 +163,7 @@ async def test_failed_window_only_affects_its_own_sensors(hass: HomeAssistant, m
     await hass.async_block_till_done()
     assert entry.state is config_entries.ConfigEntryState.LOADED
 
-    for key in ("time_in_range_90d", "gmi_90d", "average_glucose_90d"):
+    for key in ("time_in_range_90d", "gmi_90d", "average_glucose_90d", "total_daily_insulin_90d"):
         assert hass.states.get(f"sensor.glooko_{key}").state == "unavailable"
     assert hass.states.get("sensor.glooko_time_in_range_14d").state == "71"
     assert hass.states.get("sensor.glooko_time_in_range_30d").state == "80"
